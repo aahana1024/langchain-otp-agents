@@ -31,6 +31,7 @@ No external services are required — this app does **not** connect to Votal Shi
 ```
 app/
   main.py                 # CLI entry point (demo + agent modes)
+  api.py                  # FastAPI web API
   agents/
     agent_registry.py     # 10 agents, tool wiring, LangGraph factory
   tools/
@@ -38,6 +39,7 @@ app/
     business_tools.py     # 45 simulated business tools
 tests/
   test_otp_tools.py       # OTP unit tests
+Procfile                  # Railway deployment
 ```
 
 ## Setup
@@ -50,6 +52,14 @@ cp .env.example .env      # optional — only needed for agent mode
 ```
 
 ## Run
+
+### Web API (local)
+
+```bash
+uvicorn app.api:app --reload
+```
+
+Endpoints: `GET /health`, `GET /summary`, `GET /agents`, `POST /otp/send`, `POST /otp/verify`.
 
 ### Demo mode (no API key)
 
